@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konsultacja CV i LinkedIn dla juniorów IT – projekt demo</title>
+  <meta name="description" content="Projekt edukacyjny: 30-minutowa konsultacja online CV i LinkedIn dla studentów i absolwentów IT oraz pisemna lista poprawek. 79 zł.">
+  <!-- Ścieżki względne: działają lokalnie i na GitHub Pages w podkatalogu /nazwa-repo/ -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <!-- Etap 1: brak GTM, GA4, Meta, Clarity i Cookiebot. Dodamy je na spotkaniu 3–4 (tylko przez GTM). -->
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <!-- Pasek demo -->
+  <div class="demo-bar" role="note">
+    <p><strong>Projekt edukacyjny – demonstracja.</strong> Oferta jest fikcyjna, a formularz nie wysyła danych.</p>
+  </div>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Wysyłasz CV i cisza? Sprawdźmy dlaczego.</h1>
+        <p class="hero-lead">Przegląd CV i profilu LinkedIn dla studentów i absolwentów IT + pisemna lista poprawek. 30&nbsp;min online, 79&nbsp;zł.</p>
+
+        <!-- CTA 1 – stały identyfikator i lokalizacja (wejście dla sygnału cta_click) -->
+        <a id="cta-hero" class="btn btn-primary" href="#lead-form" data-cta-location="hero">Chcę przegląd CV i LinkedIn</a>
+        <p class="cta-note">Zgłoszenie nie zobowiązuje do zapłaty.</p>
+
+        <ul class="benefits">
+          <li>Konkretne zmiany do wprowadzenia zamiast ogólnych porad.</li>
+          <li>CV i LinkedIn sprawdzone razem, żeby mówiły to samo.</li>
+          <li>Przegląd pod obszar, w którym szukasz pracy: frontend, backend, data, QA, DevOps.</li>
+        </ul>
+      </div>
+      <!-- Własna ilustracja (dekoracyjna, alt=""); widoczna tylko na komputerze – patrz style.css -->
+      <img class="hero-img" src="assets/hero.svg" alt="" width="480" height="360">
+    </section>
+
+    <!-- Oferta + formularz: wspólny kontener, na komputerze obok siebie (etap CSS) -->
+    <div class="offer-form">
+
+      <!-- Sekcja mierzona: Element Visibility na ID "oferta", 50%, 2000 ms -->
+      <section id="oferta" class="offer" aria-labelledby="oferta-title">
+        <h2 id="oferta-title">Co dostajesz za 79&nbsp;zł</h2>
+        <ul class="offer-scope">
+          <li>rozmowa wideo 30&nbsp;min w terminie ustalonym indywidualnie,</li>
+          <li>przegląd CV i profilu LinkedIn pod wybrany obszar IT,</li>
+          <li>pisemna lista poprawek w ciągu 2 tygodni od rozmowy.</li>
+        </ul>
+        <p class="offer-price-note">Bez dodatkowych opłat. Płacisz dopiero po ustaleniu terminu.</p>
+
+        <h3>Jak to działa</h3>
+        <ol class="steps">
+          <li>Zgłaszasz chęć konsultacji: podajesz e-mail i obszar IT.</li>
+          <li>Odpisujemy z propozycją terminu. Po jego ustaleniu płacisz i przesyłasz CV mailem.</li>
+          <li>Rozmawiamy 30 minut, a w ciągu 2 tygodni dostajesz listę poprawek.</li>
+        </ol>
+
+        <!-- CTA 2 – ten sam cel co CTA 1, inna lokalizacja -->
+        <a id="cta-oferta" class="btn btn-primary" href="#lead-form" data-cta-location="oferta">Zgłoś chęć konsultacji</a>
+      </section>
+
+      <!-- Formularz demonstracyjny.
+           - brak atrybutu action i brak atrybutów name w polach: nawet gdyby JS nie zadziałał,
+             przeglądarka nie dopisze wartości pól do adresu URL;
+           - novalidate: walidację i komunikaty po polsku obsłuży script.js (etap 3). -->
+      <section class="form-section" aria-labelledby="form-title">
+        <form id="lead-form" novalidate>
+          <h2 id="form-title">Zgłoś chęć konsultacji</h2>
+          <p>Podaj e-mail i obszar IT – odpiszemy z propozycją terminu. CV nie jest teraz potrzebne: prześlesz je mailem dopiero po ustaleniu terminu. Posłuży tylko do przygotowania konsultacji i nie trafi do nikogo innego.</p>
+          <p class="form-info">Pola oznaczone <span aria-hidden="true">*</span> są wymagane. To demonstracja – formularz nie wysyła danych.</p>
+
+          <div class="field">
+            <label for="email">Adres e-mail <span class="req" aria-hidden="true">*</span></label>
+            <input id="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+            <p id="email-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="it-area">Na jakie stanowisko aplikujesz? <span class="req" aria-hidden="true">*</span></label>
+            <select id="it-area" required aria-describedby="it-area-error">
+              <option value="">— wybierz —</option>
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="data-ai">Data/AI</option>
+              <option value="qa">Testowanie/QA</option>
+              <option value="devops-cloud">DevOps/Cloud</option>
+              <option value="inne">Inne</option>
+            </select>
+            <p id="it-area-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field field-checkbox">
+            <input id="contact-consent" type="checkbox" required aria-describedby="contact-consent-error">
+            <label for="contact-consent">Zgadzam się na kontakt mailowy w sprawie terminu konsultacji. <span class="req" aria-hidden="true">*</span></label>
+            <p id="contact-consent-error" class="field-error" hidden></p>
+          </div>
+
+          <button id="lead-submit" class="btn btn-primary" type="submit">Zgłoś chęć konsultacji</button>
+          <p class="submit-note">79&nbsp;zł · płacisz dopiero po ustaleniu terminu</p>
+
+          <!-- Region komunikatu sukcesu: pusty w HTML, tekst wstawia script.js po poprawnej walidacji -->
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+    </div>
+
+    <!-- Pytania (O1, O2, O4, O5) -->
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Masz jeszcze pytania?</h2>
+
+      <details>
+        <summary>Po co płacić, skoro są darmowe szablony i AI?</summary>
+        <p>Szablon czy narzędzie AI poprawi sformułowania, ale nie sprawdzi, czy CV i LinkedIn razem pasują do stanowisk, na które aplikujesz. Tu przegląd obejmuje oba dokumenty i obszar IT, który wybierzesz, a na koniec dostajesz listę konkretnych zmian.</p>
+      </details>
+
+      <details>
+        <summary>Czy są dodatkowe koszty?</summary>
+        <p>Nie. Konsultacja kosztuje 79&nbsp;zł. Płacisz dopiero po ustaleniu terminu, a samo zgłoszenie do niczego nie zobowiązuje.</p>
+      </details>
+
+      <details>
+        <summary>Czy po konsultacji dostanę pracę?</summary>
+        <p>Tego nie obiecujemy. Odpowiedź rekrutera zależy też od rynku i liczby kandydatów. Po konsultacji wiesz, co zmienić w CV i na LinkedIn, i masz to na piśmie.</p>
+      </details>
+
+      <details>
+        <summary>Ile czasu to zajmie?</summary>
+        <p>30 minut rozmowy online w terminie, który ustalimy razem. Listę poprawek dostajesz w ciągu 2 tygodni.</p>
+      </details>
+
+      <!-- Link niemierzony: celowo bez id="cta-…" i bez data-cta-location -->
+      <p><a class="link-to-form" href="#lead-form">Przejdź do formularza</a></p>
+    </section>
+
+  </main>
+
+  <!-- Stopka: informacja o demo i pomiarze + ustawienia prywatności -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Projekt edukacyjny – demonstracja.</strong> Oferta jest fikcyjna, a formularz nie wysyła danych.</p>
+      <p>Za Twoją zgodą strona korzysta z Google Analytics 4, Meta Pixel i Microsoft Clarity, aby mierzyć ruch i działanie strony. Dane wpisane w formularz nie są przekazywane do tych narzędzi.</p>
+      <!-- Obsługa (Cookiebot.renew()) w script.js – zadziała po dodaniu Cookiebot przez GTM (spotkanie 3) -->
+      <button id="privacy-settings" class="btn btn-secondary" type="button">Ustawienia prywatności</button>
+    </div>
+  </footer>
+
+</body>
+</html>
