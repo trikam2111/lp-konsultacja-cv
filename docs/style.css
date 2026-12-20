@@ -324,9 +324,8 @@ select:hover { border-color: var(--c-muted); }
   }
   .offer, .form-section { padding: 1.75rem; }
 
-  /* Kroki w 3 kolumnach */
-  .steps { grid-template-columns: repeat(3, 1fr); }
-  .steps li { padding: 3rem .75rem .75rem; }
+  /* Kroki: zostają listą pionową także na komputerze (decyzja po teście renderu:
+     w 3 kolumnach pełne zdania były ściśnięte, „e-mail” łamał się na dwie linie) */
 
   /* Przycisk wysyłki na całą szerokość formularza */
   #lead-submit { display: block; width: 100%; }
